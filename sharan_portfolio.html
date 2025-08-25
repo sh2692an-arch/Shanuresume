@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharan Rajavel - Professional Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2c5aa0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3d72 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero .title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .hero .company {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #e55a2e;
+        }
+
+        /* Quick Stats */
+        .stats {
+            background: white;
+            padding: 60px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Main Sections */
+        .section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c5aa0;
+            font-weight: 700;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 4rem;
+            align-items: start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #2c5aa0, #1e3d72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: #2c5aa0;
+            font-weight: 600;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #2c5aa0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 80px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 22px;
+            top: 10px;
+            width: 16px;
+            height: 16px;
+            background: #ff6b35;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .job-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+
+        .company-name {
+            font-size: 1.2rem;
+            color: #ff6b35;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .duration {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .job-description {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Awards Section */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .award-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #ff6b35;
+            transition: transform 0.3s;
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .award-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .award-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+
+        .award-year {
+            color: #ff6b35;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .award-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .award-presenter {
+            background: #f8f9fa;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #666;
+            border-left: 3px solid #2c5aa0;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: #2c5aa0;
+            opacity: 0.2;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #2c5aa0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: #2c5aa0;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #2c5aa0;
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: background 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            opacity: 0.9;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .timeline {
+                margin-left: 20px;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-item {
+                padding-left: 40px;
+            }
+
+            .timeline-item::before {
+                left: 2px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="container nav">
+            <div class="logo">Sharan Rajavel</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Sharan Rajavel</h1>
+            <div class="title">Co-Founder & Entrepreneur</div>
+            <div class="company">Redle Care | Ex-CARS24 General Manager | Ex-OYO City Head</div>
+            <a href="#contact" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Major Awards</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4×</div>
+                    <div class="stat-label">Premier League Winner</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Startup Founded</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Professional Summary</h2>
+            <div class="about-content">
+                <div class="profile-card">
+                    <div class="profile-img">SR</div>
+                    <h3>Sharan Rajavel</h3>
+                    <p style="color: #666; margin-top: 0.5rem;">Chennai, Tamil Nadu</p>
+                    <p style="color: #666;">MBA - Marketing & IT</p>
+                </div>
+                <div class="about-text">
+                    <p><span class="highlight">Experienced business leader</span> with 8+ years in strategic roles across multiple high-growth companies including OYO and CARS24.</p>
+                    
+                    <p><span class="highlight">Currently Co-Founder of Redle Care</span> - a premium assisted living facility startup focused on creating safe, supportive communities for senior citizens in India.</p>
+                    
+                    <p><span class="highlight">Proven track record</span> of transforming underperforming regions into top-tier markets, winning multiple premier league championships, and earning recognition from industry leaders.</p>
+                    
+                    <p><span class="highlight">Core strengths:</span> Business Development, Team Leadership, P&L Management, Strategic Planning, Market Expansion, and Crisis Management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="job-title">Co-Founder</div>
+                        <div class="company-name">Redle Care</div>
+                        <div class="duration">August 2024 - Present</div>
+                        <div class="job-description">
+                            Founded premium assisted living facility startup. Led end-to-end company setup from ideation to execution. Developed partnerships with local organizations to enhance community engagement for senior citizens.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="job-title">General Manager</div>
+                        <div class="company-name">CARS24</div>
+                        <div class="duration">May 2021 - October 2024</div>
+                        <div class="job-description">
+                            Transformed underperforming regions into Tier 1 markets. Won CARS24 Premier League 4 times in 7 months. Built and managed high-performing retail teams across multiple cities.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="job-title">City Head</div>
+                        <div class="company-name">OYO</div>
+                        <div class="duration">August 2019 - May 2021</div>
+                        <div class="job-description">
+                            Managed comprehensive city operations for Chennai. Responsible for P&L, venue management, team development, and sales growth. Successfully navigated business through COVID-19 challenges.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="job-title">Regional Sales Manager</div>
+                        <div class="company-name">Concept Learning Technologies</div>
+                        <div class="duration">April 2018 - August 2019</div>
+                        <div class="job-description">
+                            Led regional sales operations across Tamil Nadu. Focused on business planning, market analysis, and strategic expansion initiatives.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="section">
+        <div class="container">
+            <h2 class="section-title">Awards & Recognition</h2>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">🏆</div>
+                    <div class="award-title">CARS24 Premier League Champion</div>
+                    <div class="award-year">2021 - 2024</div>
+                    <div class="award-description">Won Premier League 4 times in 7 months. Led region transformation from last tier to Tier 1 status.</div>
+                    <div class="award-presenter">Presented by: Kunal Mundra, CARS24 Leadership</div>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-icon">🥇</div>
+                    <div class="award-title">Best Performer Overall 2020</div>
+                    <div class="award-year">2021</div>
+                    <div class="award-description">Recognized as top performer across the country during challenging COVID-19 period.</div>
+                    <div class="award-presenter">Presented by: Sandeep Lodha & Rohit Kapoor, OYO</div>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-icon">🌟</div>
+                    <div class="award-title">National Top Performer</div>
+                    <div class="award-year">2019</div>
+                    <div class="award-description">Ranked #1 out of 120+ cluster heads nationwide for Q4 2019 performance.</div>
+                    <div class="award-presenter">Achievement: 125% above target | Award: iPhone 11 Pro</div>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-icon">🏅</div>
+                    <div class="award-title">Southern Region Excellence</div>
+                    <div class="award-year">2020</div>
+                    <div class="award-description">Top performance award for Southern region during JFM quarter.</div>
+                    <div class="award-presenter">Presented by: Sandeep Lodha & Ankur Sheth, OYO</div>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-icon">💪</div>
+                    <div class="award-title">COVID Leadership Excellence</div>
+                    <div class="award-year">2020</div>
+                    <div class="award-description">Exceptional leadership and target achievement during lockdown conditions.</div>
+                    <div class="award-presenter">Recognition by: Ankur Sheth & Velumuni A</div>
+                </div>
+
+                <div class="award-card">
+                    <div class="award-icon">🚀</div>
+                    <div class="award-title">Successful Entrepreneur</div>
+                    <div class="award-year">2024</div>
+                    <div class="award-description">Successfully launched Redle Care startup in the eldercare industry.</div>
+                    <div class="award-presenter">Co-Founder: The Haven Chennai - Premium Assisted Living</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <h2 class="section-title">What Colleagues Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        Sharan is smart, dedicated and focused person in my team during OYO. Very calculative, adaptive and has good presence of mind. He often brings new solutions to any issues or tasks when given to manage it.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">V</div>
+                        <div class="author-info">
+                            <h4>Velumuni A</h4>
+                            <p>Ex-OYO Leadership | Industrial Real Estate Professional</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        Outstanding performance in transforming underperforming regions into top-tier markets. Sharan's strategic thinking and execution capabilities delivered exceptional results consistently.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">C</div>
+                        <div class="author-info">
+                            <h4>CARS24 Leadership Team</h4>
+                            <p>Recognition for Premier League Championships</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        Exceptional leadership during challenging times. Maintained business performance during COVID while building strong teams. His adaptability and problem-solving skills are remarkable.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">O</div>
+                        <div class="author-info">
+                            <h4>OYO Senior Leadership</h4>
+                            <p>Multiple Performance Awards Recognition</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        His never-say-never attitude and ability to learn from every situation makes him invaluable. Creates high-performing teams and drives results even in the most challenging circumstances.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">I</div>
+                        <div class="author-info">
+                            <h4>Industry Colleagues</h4>
+                            <p>Cross-functional Leadership Recognition</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white; margin-bottom: 1rem;">Let's Connect</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 0;">Open to new opportunities and collaborations</p>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-label">Location</div>
+                    <div class="contact-info">Chennai, Tamil Nadu, India</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-label">Current Role</div>
+                    <div class="contact-info">Co-Founder, Redle Care</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-label">Professional Inquiries</div>
+                    <div class="contact-info">Available via LinkedIn</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🔗</div>
+                    <div class="contact-label">LinkedIn</div>
+                    <div class="contact-info">sharan-rajavel-a70b77118</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Simple scroll effect for header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                header.style.background = '#fff';
+            }
+        });
+    </script>
+</body>
+</html>
